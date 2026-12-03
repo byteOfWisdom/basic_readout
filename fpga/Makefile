@@ -12,7 +12,7 @@ all:
 bin:
 	make $(NAME).bit
 	echo "all:{ tmp/$(NAME).bit}" > tmp/$(NAME).bif
-	bootgen -arch zynq -process_bitstream bin -o tmp/$(NAME).bit.bin -image tmp/$(NAME).bif
+	bootgen -arch zynq -process_bitstream bin -o tmp/$(NAME).bit.bin -w -image tmp/$(NAME).bif
 	
 
 
