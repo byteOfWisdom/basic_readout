@@ -1,5 +1,8 @@
 private/
+tmp/
 main.pdf
+*.jou
+.Xil/
 
 *.aux
 *.toc
