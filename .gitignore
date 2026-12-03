@@ -2,6 +2,7 @@ private/
 tmp/
 main.pdf
 *.jou
+*.log
 .Xil/
 
 *.aux
