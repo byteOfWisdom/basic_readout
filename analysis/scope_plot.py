@@ -10,13 +10,23 @@ from glob import glob
 def smooth_step(x: float, at: float, steepness: float) -> float:
     return 0.5 * (1 + scipy.special.erf((x - at) / (2 * steepness)))
 
+def step(x: float) -> float:
+    return np.heaviside(x, 1.)
 
-def exp_decay(x: float, tau: float, offset: float) -> float:
-    return np.exp(-(x - offset) / tau)
-
+def exp_decay(x: float, tau: float) -> float:
+    return np.exp(-x / tau)
 
 def exp_rise(x, tau):
     return 1 - np.exp(-x / tau)
+
+def norm_pulse(x, rise, decay):
+    res = step(x) * exp_rise(x, rise) * exp_decay(x, decay)
+    return res / np.max(res)
+
+
+def full_pulse(x, amp, t0, rise, decay, b):
+    return b + step(x - t0) * exp_rise(x - t0, rise) * exp_decay(x - t0, decay) * amp
+    # return b + amp * norm_pulse(x - t0, rise, decay)
 
 
 def pulse_shape(x, amp, t0, rise, b):
@@ -38,12 +48,16 @@ if __name__ == "__main__":
         time, voltage = np.genfromtxt(file, unpack=True, skip_header=12, delimiter=",")
         rise_time = cal_rise_time(time, voltage)
         rough_amp = max(voltage) - min(voltage)
-        p0 = [rough_amp, 0, rise_time.time, min(voltage)]
-        res, _ = std.curve_fit(pulse_shape, time, voltage, p0=p0)
+        # p0 = [rough_amp, 0, rise_time.time, min(voltage)]
+        # res, _ = std.curve_fit(pulse_shape, time, voltage, p0=p0)
+        p0 = [rough_amp, 0, rise_time.time, 1e-5, min(voltage)]
+        res, _ = std.curve_fit(full_pulse, time, voltage, p0=p0, maxfev=100)
         amps.append(res.amp)
         print(rise_time)
-        print(res.amp)
-        plt.scatter(time - res.t0, voltage - min(voltage), marker=".", s=.5)
-        std.default.plt_func(lambda x, a, _, rise, b: pulse_shape(x, a, 0, rise, b) - min(voltage), res)
+        print(res)
+        plt.plot(time, voltage, alpha=0.5)
+        std.default.plt_func(full_pulse, res, xrange=(min(time), max(time)))
+        # plt.plot(time - res.t0, voltage - res.b, alpha=0.5)
+        # std.default.plt_func(lambda x, a, _, rise, b: pulse_shape(x, a, 0, rise, b) - res.b, res, xrange=(min(time), max(time)))
         # plt.vlines([rise_time.start, rise_time.end], min(voltage), max(voltage))
     std.default.plt_finish("time relative to trigger / s", "voltage / v")
