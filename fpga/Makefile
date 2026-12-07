@@ -14,7 +14,8 @@ bin:
 	echo "all:{ tmp/$(NAME).bit}" > tmp/$(NAME).bif
 	bootgen -arch zynq -process_bitstream bin -o tmp/$(NAME).bit.bin -w -image tmp/$(NAME).bif
 	
-
+sim:
+	$(VIVADO) -source scripts/simulation.tcl -tclargs $* $(NAME)
 
 %.bit:
 	$(VIVADO) -source scripts/bitstream.tcl -tclargs $*

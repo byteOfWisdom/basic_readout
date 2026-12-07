@@ -30,11 +30,9 @@ int active_thread = 0;
 
 void *pulser_handler(void *arg);
 
-static inline int lower_bound(int64_t *array, int size, int value)
-{
+static inline int lower_bound(int64_t *array, int size, int value) {
   int i = 0, j = size, k;
-  while(i < j)
-  {
+  while(i < j) {
     k = i + (j - i) / 2;
     if(value > array[k]) i = k + 1;
     else j = k;
@@ -424,29 +422,8 @@ int main(int argc, char *argv[])
         /* set total number of samples */
         *(uint32_t *)(cfg + 80) = data - 1;
       }
-      else if(code == 19)
-      {
-        /* start oscilloscope */
-        rst[1] |= 0x0020;
-        rst[1] &= ~0x0020;
-      }
-      else if(code == 20)
-      {
-        /* read oscilloscope data */
-        pre = *(uint32_t *)(cfg + 76) + 1;
-        tot = *(uint32_t *)(cfg + 80) + 1;
-        start = *(uint32_t *)(sts + 32) >> 1;
-        start = (start - pre) & 0x007FFFFF;
-        if(start + tot <= 0x007FFFFF)
-        {
-          // if(send(sock_client, ram + start * 4, tot * 4, MSG_NOSIGNAL) < 0) break;
-        }
-        else
-        {
-          // if(send(sock_client, ram + start * 4, (0x007FFFFF - start) * 4, MSG_NOSIGNAL) < 0) break;
-          // if(send(sock_client, ram, (start + tot - 0x007FFFFF) * 4, MSG_NOSIGNAL) < 0) break;
-        }
-      }
+      else if(code == 19);
+      else if(code == 20);
       else if(code == 21)
       {
         /* set fall time */
