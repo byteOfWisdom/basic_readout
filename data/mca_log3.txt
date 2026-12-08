@@ -1,0 +1,249 @@
+sending command 4, 0, 4
+sending command 5, 0, False
+sending command 5, 1, False
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 11, 0, 0
+read [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+timers are 0, 0
+sending command 6, 1, 100
+sending command 7, 1, 20
+sending command 8, 1, 4090
+sending command 9, 1, 1250000000.0
+sending command 10, 1, 1
+sending command 1, 1, 0
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 156   5   0   0   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1436
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 221  76 144   3   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 59788509
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 118 169  73   7   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 122268022
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 254 212   2  11   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 184734974
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 205 156 188  14   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 247241933
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 162 130 119  18   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 309822114
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 202 118  49  22   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 372340426
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0  85  53 233  25   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 434713941
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 235 122 162  29   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 497187563
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 121 171  94  33   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 559852409
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [ 0  0  0  0  0  0  0  0 38 75 24 37  0  0  0  0  0  0  0  0  0  0  0  0
+  0  0  0  0  0  0  0  0  0  0  0  0]
+timers are 0, 622349094
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 195 186 208  40   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 684767939
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0  89 121 138  44   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 747272537
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 219 128  68  48   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 809795803
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0  93 227 254  51   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 872342365
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0  12  97 183  55   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 934764812
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 170  20 113  59   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 997266602
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0  19 165  42  63   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1059759379
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0  87 196 227  66   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1122223191
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 157  86 158  70   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1184781981
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 115   5  89  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1247348083
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 12, 1, 0
+read [0 0 0 ... 0 0 0]
+sending command 10, 1, 0
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 11, 0, 0
+read [  0   0   0   0   0   0   0   0 128 124 129  74   0   0   0   0   0   0
+   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0]
+timers are 0, 1250000000
+sending command 10, 0, 0
+sending command 10, 1, 0
+sending command 30, 0, 0

@@ -6,7 +6,7 @@ all: mcpha-server
 test:
 	gcc $(DBGFLAGS) -o tmp/mcpha-server-test mcpha-server.c
 
-mcpha-server: mcpha-noscope.c
+mcpha-server: mcpha-server.c
 	gcc $(CFLAGS) -o $@ $^ -lm -lpthread
 
 clean:
