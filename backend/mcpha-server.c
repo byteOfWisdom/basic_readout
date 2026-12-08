@@ -92,12 +92,16 @@ void set_config_value(config_fields_t field, uint64_t value) {
 
 
 void set_rst_value(rst_fields_t field, bool value) {
+  uint32_t rst_mask = 1 >> field;
   if (value) {
-    
+    *(uint32_t*) cfg |= rst_mask;
+  } else {
+    rst_mask = ~rst_mask;
+    *(uint32_t*) cfg &= rst_mask;
   }
 }
 
-int main(int argc, char* argv[]) {
+int main(void) {
   if (setup_fpga()) perror("setup failed");
   
   return 0;
