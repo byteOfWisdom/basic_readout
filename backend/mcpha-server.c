@@ -59,7 +59,7 @@ void set_rst_value(rst_fields_t field, bool value) {
 void read_status(status_fields_t field, void* to) {
   size_t mem_width = sts_widths[field];
   size_t offset = sts_offsets[field] / 8;
-  if (mem_width == 16) *(uint16_t*) to = *(uint16_t*) ((char*) sts + offset);
+  if (mem_width == 16) *(uint16_t*) to = *(uint16_t*) (((char*) sts) + offset);
   if (mem_width == 32) *(uint32_t*) to = *(uint32_t*) ((char*) sts + offset);
   if (mem_width == 64) *(uint64_t*) to = *(uint64_t*) ((char*) sts + offset);
 }

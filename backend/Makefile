@@ -1,5 +1,5 @@
 CFLAGS = -O2 -march=armv7-a -mtune=cortex-a9 -mfpu=neon -mfloat-abi=hard
-DBGFLAGS = -O2 -Wall -Wextra -Wpedantic
+DBGFLAGS = -std=c23 -O2 -Wall -Wextra -Wpedantic
 
 all: mcpha-server
 
