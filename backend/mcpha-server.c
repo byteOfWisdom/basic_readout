@@ -61,15 +61,15 @@ void set_config_value(config_fields_t field, uint64_t value) {
 
 
 void set_rst_value(rst_fields_t field) {
-  uint32_t rst_mask = 1 >> rst_offsets[field];
+  uint32_t rst_mask = 1 << rst_offsets[field];
   // *(uint32_t*) cfg |= rst_mask;
   config->rst = config-> rst | rst_mask;
 }
 
 void unset_rst_value(rst_fields_t field) {
-  uint32_t rst_mask = 1 >> rst_offsets[field];
+  uint32_t rst_mask = 1 << rst_offsets[field];
   // *(uint32_t*) cfg &= ~rst_mask;
-  config->rst = config->rst & rst_mask;
+  config->rst = config->rst & (~rst_mask);
 }
 
 void read_status(status_fields_t field, void* to) {
@@ -147,17 +147,18 @@ void start_run(void) {
 }
 
 void start_run_ch1() {
-  unset_rst_value(rst_sample_rate_mode); 
-  config->config_adc_divider = 4;
+  set_rst_value(rst_sample_rate_mode); // ... 
+  config->config_adc_divider = 4; // 4 1 4
+
   unset_rst_value(rst_negator_enable_ch1); // == 5 1 0
-  config->config_pha_delay_ch1 = 100;
-  config->config_pha_min_threshold_ch1 = 20;
-  config->config_pha_max_threshold_ch1 = 4090;
-  config->config_timer_preset_ch1 = 7500000123;
-  unset_rst_value(rst_timer_run_stop_ch1); // == 10 1 1
+  config->config_pha_delay_ch1 = 100; // 6 1 100
+  config->config_pha_min_threshold_ch1 = 20; // 7 1 20
+  config->config_pha_max_threshold_ch1 = 4090; // 8 1 4090
+  config->config_timer_preset_ch1 = 7500000123; // 9 1 ...
+  // unset_rst_value(rst_timer_run_stop_ch1); // == 10 1 1
+  set_rst_value(rst_timer_run_stop_ch1); // == 10 1 1
   unset_rst_value(rst_reset_timer_ch1); // ... 
   set_rst_value(rst_reset_timer_ch1); // == 1 1 0
-  set_rst_value(rst_timer_run_stop_ch1); // == 10 1 1
 }
 
 void start_run_ch0() {
@@ -173,6 +174,7 @@ void start_run_ch0() {
   set_rst_value(rst_reset_timer_ch0); // == 1 1 0
 }
 
+
 int main(void) {
   if (mmap_fpga()) {
     fprintf(stderr, "setup failed\n");
@@ -185,19 +187,19 @@ int main(void) {
   // start_run();
   // fprintf(stderr, "starting run\n\n");
 
-  start_run_ch0();
+  start_run_ch1();
   uint64_t timer_0, timer_1, timer_2, timer_3;
   while (1) {
-    // timer_0 = status->timer_ch0;
-    // timer_1 = status->timer_ch1;
-    // timer_2 = status->timer_ch2;
-    // timer_3 = status->timer_ch3;
-    for (int i = 0; i < 512; ++i) {
-      if (hst[1][i] != 0) fprintf(stderr, "%lu, ", hst[1][i]);
-    }
+    timer_0 = status->timer_ch0;
+    timer_1 = status->timer_ch1;
+    timer_2 = status->timer_ch2;
+    timer_3 = status->timer_ch3;
+    // for (int i = 0; i < 512; ++i) {
+    //   if (hst[1][i] != 0) fprintf(stderr, "%lu, ", hst[1][i]);
+    // }
     fprintf(stderr, "\n");
-    // for (int i = 0; i < 256; ++i) fprintf(stderr, "\b");
-    // fprintf(stderr, "timer is %llu, %llu, %llu, %llu", timer_0, timer_1, timer_2, timer_3);
+    for (int i = 0; i < 256; ++i) fprintf(stderr, "\b");
+    fprintf(stderr, "timer is %llu, %llu, %llu, %llu", timer_0, timer_1, timer_2, timer_3);
  }
   return 0;
 }
