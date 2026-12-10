@@ -23,29 +23,27 @@
 
 
 \usepackage{graphicx}
-
+\graphicspath{\input{graphicspath.txt}}
 % make new \includegraphics command that will check for missing figues and insert a placeholder fig if not found
 \let\StandardIncludeGraphics\includegraphics%
 \renewcommand{\includegraphics}[2][]{%
-\IfFileExists{#2.eps}{%
-  \StandardIncludeGraphics[#1]{#2}%
-}{%
- \IfFileExists{#2.pdf}{%
-  \StandardIncludeGraphics[#1]{#2}%
-  }{ % No, no .pdf, try *.jpg 
-   \IfFileExists{#2.jpg}{%
-    \StandardIncludeGraphics[#1]{#2}%
+	\IfFileExists{\input{graphicspath.txt}#2.jpeg}{%
+		\StandardIncludeGraphics[#1]{#2}%
+	}{
+	\IfFileExists{\input{graphicspath.txt}#2.pdf}{%
+		\StandardIncludeGraphics[#1]{#2}%
+	}{ 
+	\IfFileExists{\input{graphicspath.txt}#2.jpg}{%
+	    \StandardIncludeGraphics[#1]{#2}%
     }{
-      \IfFileExists{#2.png}{%
-      \StandardIncludeGraphics[#1]{#2}%
-      }{%
+	\IfFileExists{\input{graphicspath.txt}#2.png}{%
+		\StandardIncludeGraphics[#1]{#2}%
+	}{
 		\StandardIncludeGraphics[#1]{placeholder.pdf}
-     }
-   }
- }
-}% 
-%
-}% End of command
+		% \StandardIncludeGraphics[#1]{alpha_setup}
+	}}}} 
+}
+
 
 % common macros
 \def\diff#1#2{\frac{\text{d}#1}{\text{d}#2}}
@@ -173,4 +171,29 @@
 	    \caption{#2}\label{fig:#1}
 	  \end{minipage}
 	\end{figure}
+}
+
+\def\bfigc#1#2{
+	\begin{figure}
+		\begin{center}
+			\includegraphics[width=\textwidth]{#1}
+			\caption{#2}
+			\label{fig:#1}
+		\end{center}
+	\end{figure}
+}
+
+\def\twocol#1#2{
+	\begin{columns}[t]
+	\column{.5\framewidth}
+	#1
+	\column{.5\framewidth}
+	#2
+	\end{columns}
+}
+
+\def\items#1{
+	\begin{itemize}
+	#1
+	\end{itemize}
 }
