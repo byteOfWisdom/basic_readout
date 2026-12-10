@@ -1,0 +1,68 @@
+\documentclass[UKenglish,aspectratio=1610]{beamer}
+\useoutertheme{miniframes}
+% \usepackage{caption}
+% \usepackage{amsmath}
+% \usepackage{float}
+% \usepackage{appendixnumberbeamer}
+% \usepackage{framed}
+% \usepackage{outlines}
+% \usepackage{relsize}
+% \usepackage[version=4]{mhchem}
+% \usepackage{graphicx}
+% \usepackage{tikz}
+% \usepackage{gensymb}
+% \usepackage{colortbl}
+% \usepackage{transparent}
+\beamertemplatenavigationsymbolsempty
+
+\makeatletter
+\long\def\beamer@@ssection*#1{\beamer@section[]{}}
+\makeatother
+
+
+\definecolor{BarBG}{RGB}{20,190,220}
+
+\setbeamercolor*{structure}{bg=BarBG}
+\setbeamercolor{titlelike}{bg=BarBG!50}
+
+\setbeamertemplate{frametitle}{
+	\vskip-0.3cm
+	\begin{beamercolorbox}[ht=1.25em,wd=\paperwidth]{frametitle}
+		\strut\hskip0.3cm\insertframetitle\strut
+	\end{beamercolorbox}
+}
+
+\addtobeamertemplate{headline}{%
+  \begingroup%
+    \begin{pgfpicture}
+      \begin{pgfscope}%
+        \usebeamercolor{section in head/foot}%
+        \pgfsetfillcolor{BarBG}%
+        \pgfpathrectangle{\pgfpoint{-.5\paperwidth}{-0.25cm}}{\pgfpoint{\paperwidth}{0.5cm}}%
+        \pgfusepath{fill}%
+      \end{pgfscope}%
+    \end{pgfpicture}%
+  \endgroup%
+  \vskip-0.5cm%
+  \setbeamercolor{section in head/foot}{bg=}%
+}{}
+
+\setbeamertemplate{itemize item}{$\blacktriangleright$}
+\setbeamercolor{section in foot}{bg=BarBG}
+
+\graphicspath{{../graphics/}}
+
+
+\setbeamertemplate{footline}[text line]{%
+	\begin{beamercolorbox}[wd=\paperwidth, ht=2.25ex, dp=1ex, center]{section in foot}%
+		Proseminar SoSe25 \hfill \insertshorttitle \hfill \insertshortauthor \hfill \insertframenumber/\inserttotalframenumber
+	\end{beamercolorbox}
+}
+\setbeamertemplate{navigation symbols}{}
+
+%\setmathfont{Latin Modern Math}[version=lm]
+
+\author[\input{private/author_name.txt}]{\input{private/author_name.txt}}
+\institute[HISKP]{Helmholtz-Institut für Strahlen- und Kernphysik, Bonn university}
+
+
