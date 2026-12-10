@@ -1,0 +1,176 @@
+\usepackage{siunitx}
+
+\sisetup{
+	separate-uncertainty = true,
+	multi-part-units=brackets,
+	number-unit-product = \text{ },
+	mode=math,
+	exponent-product = \cdot,
+	output-product = \cdot,
+	output-decimal-marker = {.}
+}
+
+\DeclareSIUnit\angstrom{\protect \text  {Å}}
+\DeclareSIUnit\frame{\protect \text{frame}}
+\DeclareSIUnit\ms{\milli\s}
+\DeclareSIUnit\mW{\milli\watt}
+\DeclareSIUnit\nm{\nano\meter}
+\DeclareSIUnit\M{\text{M}}
+\DeclareSIUnit\rpm{\text{rpm}}
+\DeclareSIUnit\bin{\text{bin}}
+\DeclareSIUnit\count{\text{count}}
+\DeclareSIUnit\unity{}
+
+
+\usepackage{graphicx}
+
+% make new \includegraphics command that will check for missing figues and insert a placeholder fig if not found
+\let\StandardIncludeGraphics\includegraphics%
+\renewcommand{\includegraphics}[2][]{%
+\IfFileExists{#2.eps}{%
+  \StandardIncludeGraphics[#1]{#2}%
+}{%
+ \IfFileExists{#2.pdf}{%
+  \StandardIncludeGraphics[#1]{#2}%
+  }{ % No, no .pdf, try *.jpg 
+   \IfFileExists{#2.jpg}{%
+    \StandardIncludeGraphics[#1]{#2}%
+    }{
+      \IfFileExists{#2.png}{%
+      \StandardIncludeGraphics[#1]{#2}%
+      }{%
+		\StandardIncludeGraphics[#1]{placeholder.pdf}
+     }
+   }
+ }
+}% 
+%
+}% End of command
+
+% common macros
+\def\diff#1#2{\frac{\text{d}#1}{\text{d}#2}}
+\def\diffp#1#2{\frac{\partial#1}{\partial#2}}
+\def\imply{\Longrightarrow}
+\def\d#1{\text{d}#1\text{ }}
+%\def\equiv{\Longleftrightarrow} % synonym for \iff
+
+\def\OD{\text{OD}}
+
+
+\def\todo#1{
+	\textbf{\textcolor{blue}{[#1]}}
+}
+
+
+
+\def\fig#1{figure \ref{fig:#1}}
+\def\tab#1{table \ref{tab:#1}}
+\def\eq#1{equation \eqref{eq:#1}}
+
+\def\jaft#1#2#3{
+	\begin{table}[h]
+	    \centering
+	    \begin{tabular}{#1} \hline
+		\input{#2}\end{tabular}
+	    \caption{#3}
+	    \label{tab:#2}
+	\end{table}
+}
+
+\def\jaftl#1#2#3#4{
+	\begin{table}[h]
+	    \centering
+	    \begin{tabular}{#1} \hline
+		\input{#2}\end{tabular}
+	    \caption{#3}
+	    \label{tab:#4}
+	\end{table}
+}
+
+\def\jafmt#1#2#3#4{
+	\begin{table}[h]
+	    \centering
+	    \begin{tabular}{#1}
+		#2
+	    \end{tabular}
+	    \caption{#3}
+	    \label{tab:#4}
+	\end{table}
+}
+
+
+\def\jafp#1#2{
+	\begin{center}
+		\includegraphics[width=0.8\textwidth]{#1}
+		%\includegraphics[height=0.4\textheight]{#1}
+		\captionof{figure}{#2}
+		\label{fig:#1}
+	\end{center}
+}
+
+\def\jafps#1#2#3{
+	\begin{figure}[hbp]
+		\centering
+		\includegraphics[width=#3\textwidth]{#1}
+		%\includegraphics[height=0.4\textheight]{#1}
+		\captionof{figure}{#2}
+		\label{fig:#1}
+	\end{figure}
+}
+
+\def\jafpsw#1#2#3{
+	\begin{figure*}[h]
+		\centering
+		\includegraphics[width=#3\textwidth]{#1}
+		%\includegraphics[height=0.4\textheight]{#1}
+		\captionof{figure}{#2}
+		\label{fig:#1}
+	\end{figure*}
+}
+
+\def\jafpp#1#2#3#4{
+	\begin{figure}[htp]
+		\centering
+		\begin{subfigure}{0.45\textwidth}
+		    \caption{}
+			\label{fig:#1}
+
+			\includegraphics[width = \textwidth]{#1}
+			%\caption{}
+			%\label{fig:#1}
+		\end{subfigure}
+		\begin{subfigure}{0.45\textwidth}
+		    \caption{}
+			\label{fig:#3}
+
+			\includegraphics[width = \textwidth]{#3}
+			%\caption{}
+			%\label{fig:#3}
+		\end{subfigure}
+		\caption{a) #2 and b) #4}
+	\end{figure}
+}
+
+\def\jafpsh#1#2#3{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=#3\textwidth]{#1}
+		%\includegraphics[height=0.4\textheight]{#1}
+		\captionof{figure}{#2}
+		\label{fig:#1}
+	\end{figure}
+}
+
+\def\ergo{\Rightarrow} %silly stuff
+
+
+\def\bfig#1#2{
+	\begin{figure}
+	  \begin{minipage}[c]{0.67\textwidth}
+	    \includegraphics[width=\textwidth]{#1}
+	  \end{minipage}\hfill
+	  \begin{minipage}[c]{0.3\textwidth}
+	    \caption{#2}\label{fig:#1}
+	  \end{minipage}
+	\end{figure}
+}

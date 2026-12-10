@@ -1,19 +1,8 @@
 \documentclass[UKenglish,aspectratio=1610]{beamer}
 \useoutertheme{miniframes}
-% \usepackage{caption}
-% \usepackage{amsmath}
-% \usepackage{float}
-% \usepackage{appendixnumberbeamer}
-% \usepackage{framed}
-% \usepackage{outlines}
-% \usepackage{relsize}
-% \usepackage[version=4]{mhchem}
-% \usepackage{graphicx}
-% \usepackage{tikz}
-% \usepackage{gensymb}
-% \usepackage{colortbl}
-% \usepackage{transparent}
 \beamertemplatenavigationsymbolsempty
+
+\include{macros.tex}
 
 \makeatletter
 \long\def\beamer@@ssection*#1{\beamer@section[]{}}
@@ -50,12 +39,12 @@
 \setbeamertemplate{itemize item}{$\blacktriangleright$}
 \setbeamercolor{section in foot}{bg=BarBG}
 
-\graphicspath{{../graphics/}}
+\graphicspath{{figs/}}
 
 
 \setbeamertemplate{footline}[text line]{%
 	\begin{beamercolorbox}[wd=\paperwidth, ht=2.25ex, dp=1ex, center]{section in foot}%
-		Proseminar SoSe25 \hfill \insertshorttitle \hfill \insertshortauthor \hfill \insertframenumber/\inserttotalframenumber
+		\hfill \insertshorttitle \hfill \insertshortauthor \hfill \insertframenumber/\inserttotalframenumber
 	\end{beamercolorbox}
 }
 \setbeamertemplate{navigation symbols}{}
