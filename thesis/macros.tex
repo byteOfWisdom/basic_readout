@@ -23,23 +23,24 @@
 
 
 \usepackage{graphicx}
-\graphicspath{\input{graphicspath.txt}}
+% \graphicspath{{\input{graphicspath.txt}}}
+\graphicspath{{./figs/}}
 % make new \includegraphics command that will check for missing figues and insert a placeholder fig if not found
 \let\StandardIncludeGraphics\includegraphics%
 \renewcommand{\includegraphics}[2][]{%
-	\IfFileExists{\input{graphicspath.txt}#2.jpeg}{%
+	\IfFileExists{figs/#2.jpeg}{%
 		\StandardIncludeGraphics[#1]{#2}%
 	}{
-	\IfFileExists{\input{graphicspath.txt}#2.pdf}{%
+	\IfFileExists{figs/#2.pdf}{%
 		\StandardIncludeGraphics[#1]{#2}%
 	}{ 
-	\IfFileExists{\input{graphicspath.txt}#2.jpg}{%
+	\IfFileExists{figs/#2.jpg}{%
 	    \StandardIncludeGraphics[#1]{#2}%
     }{
-	\IfFileExists{\input{graphicspath.txt}#2.png}{%
+	\IfFileExists{figs/#2.png}{%
 		\StandardIncludeGraphics[#1]{#2}%
 	}{
-		\StandardIncludeGraphics[#1]{placeholder.pdf}
+		\StandardIncludeGraphics[#1]{placeholder}
 		% \StandardIncludeGraphics[#1]{alpha_setup}
 	}}}} 
 }
