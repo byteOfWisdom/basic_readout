@@ -1,2 +1,7 @@
 \beamer@slide {fig:test}{2}
-\beamer@slide {fig:alpha_scope_noise}{3}
+\beamer@slide {fig:alpha_sketch}{4}
+\beamer@slide {fig:alpha_scope_noise}{4}
+\beamer@slide {fig:ortec_signal_example}{5}
+\beamer@slide {fig:ortec_signal_example_risetimes}{6}
+\beamer@slide {fig:ortec_signal_example_falltimes}{6}
+\beamer@slide {fig:commercial_mca}{15}

@@ -1,0 +1,21 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{1\linewidth}{!}{%
+    \begin{circuitikz}
+      \tikzstyle{every node}=[font=\fontsize{14.4pt}{18.7pt}\selectfont]
+      \draw  (14.125,-6.375) rectangle (14.125,-6.375);
+      \draw (12.625,-8.625) to[amp, l={ CSA}] (17.375,-8.625);
+      \draw (17.375,-8.625) to[oscope, l={ Oscilloscope}] (18.25,-8.625);
+      \draw (11.75,-8.625) to[detector, invert, l={ PIPS detector}] (12.5,-8.625);
+      {\expandafter\def\csname pfgcirc@twoport@rotate@inner@symbol\endcsname{\csname pfgcirc@twoport@get@symbol@rotation\endcsname\ifnum\csname @@rotation\endcsname=180 \pgftransformrotate{180}\fi}\draw (16.75,-10.375) to[power,invert,l={ Bias PSU}] (18.125,-10.375);}
+      \draw (15,-10.25) to[short] (16.875,-10.25);
+      \draw (15,-9) to[short] (15,-10.25);
+      \draw (15,-9) to[short] (15,-8.875);
+      \draw (15.375,-9.375) to[short] (15.375,-9.375);
+      \draw [densely dashed] (10.125,-7.5) rectangle  (14.25,-9.875);
+      \node at (12.125,-10.25) {Vaccuum chamber};
+    \end{circuitikz}
+  }%
+  \caption{Rough schematic of the $\alpha$-setup in the hotlab}
+  \label{fig:alpha_sketch}
+\end{figure}

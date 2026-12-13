@@ -15,7 +15,6 @@
 		test
 		\bfigc{test}{a figure}
 	}{
-		other test
 		\items{
 			\item hello
 			\item world
@@ -24,7 +23,29 @@
 \end{frame}
 
 
+\begin{frame}
+	red pitaya is an fpga with some adcs and dacs
+\end{frame}
+
+
 \section{The last few weeks}
+\begin{frame}
+	\frametitle{Fixing $\alpha$-setup and getting reference signal shapes}
+	\twocol{
+		\items{
+			\item $\alpha$-setup was producing random noise
+			\item Source(s) identified: Faulty CSA-power supply
+			\item upgraded vacuum chamber
+		}
+		\begin{minipage}[c]{\textwidth}
+		\input{circuts/alpha_sketch.tex}
+		\end{minipage}
+	}{
+		\bfigc{alpha_scope_noise}{Noise as observed when the fault occured}
+	}
+\end{frame}
+
+
 \begin{frame}
 	\twocol{
 		\items{
@@ -33,7 +54,15 @@
 			\item upgraded vacuum chamber
 		}
 	}{
-		\bfigc{alpha_scope_noise}{Noise as observed when the fault occured}
+		\bfigc{ortec_signal_example}{Signal shape after fixing the Setup, taken with Oscilloscope.}
+	}
+\end{frame}
+
+\begin{frame}
+	\twocol{
+		\bfigc{ortec_signal_example_risetimes}{Oscilloscope traces with higher sample rate to view the rising edges closer.}
+	}{
+		\bfigc{ortec_signal_example_falltimes}{Oscilloscope traces with lower sample rate to view the decay.}
 	}
 \end{frame}
 
@@ -77,7 +106,11 @@
 \end{frame}
 
 \begin{frame}
-	test commercial MCA
+	\twocol{
+		test commercial MCA
+	}{
+		\bfigc{commercial_mca}{a picture of an mca}		
+	}
 \end{frame}
 
 \end{document}

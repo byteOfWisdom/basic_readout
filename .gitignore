@@ -5,6 +5,8 @@ main.pdf
 *.log
 .Xil/
 
+*.snm
+*.nav
 *.aux
 *.toc
 *.out
