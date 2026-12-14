@@ -1,7 +1,10 @@
+\beamer@slide {fig:IBA_setup_v4_13}{2}
 \beamer@slide {fig:rp_sticker}{3}
 \beamer@slide {fig:alpha_sketch}{4}
 \beamer@slide {fig:alpha_scope_noise}{4}
 \beamer@slide {fig:ortec_signal_example}{5}
 \beamer@slide {fig:ortec_signal_example_risetimes}{6}
 \beamer@slide {fig:ortec_signal_example_falltimes}{6}
-\beamer@slide {fig:commercial_mca}{15}
+\beamer@slide {fig:generated_signal_bounce}{8}
+\beamer@slide {fig:generated_signal_bounce}{9}
+\beamer@slide {fig:commercial_mca}{16}

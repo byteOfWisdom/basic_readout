@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{1\linewidth}{!}{%
+    \begin{circuitikz}
+      \tikzstyle{every node}=[font=\fontsize{14.4pt}{18.7pt}\selectfont]
+      \draw (0,6.625) to (0,6.375) node[ground, rotate=0]{};
+      \draw (1.1368683772161603e-15,6.625) to[european resistor, l={ 50}] (1.1368683772161603e-15,9.25);
+      \draw (0,9.25) to[oscope] (-2.25,9.25);
+      \draw (-2.25,9.25) to (-2.25,6.375) node[ground, rotate=0]{};
+      \draw (2.5,11.75) to[ngenerator] (2.5,9.25);
+      \draw (2.5,11.75) to (1.75,11.75) node[ground, rotate=-90]{};
+      \draw (4.75,9.25) to[adc] (6.5,9.25);
+      \draw (4.75,6.625) to (4.75,6.375) node[ground, rotate=0]{};
+      \draw (4.750000000000001,6.625) to[european resistor, l={ 50}] (4.750000000000001,9.25);
+      \draw (0,9.25) to[short] (4.75,9.25);
+      \draw (8.625,7.75) to[short] (8.625,7.75);
+      \draw (6.5,9.25) to (6.5,6.375) node[ground, rotate=0]{};
+      \node at (0,9.25) [circ] {};
+      \node at (2.5,9.25) [circ] {};
+      \node at (4.75,9.25) [circ] {};
+      \node at (-1.25,10.125) {oscilloscope};
+      \node at (4.5,11.5) {signal generator};
+      \node at (5.625,10.125) {red-pitaya ADC};
+    \end{circuitikz}
+  }%
+  \caption{Setup used for generating and
+monitoring test signals. All lines used are $\SI{50}{\ohm}$
+impedance coaxial cables.}
+\end{figure}

@@ -47,10 +47,12 @@ if __name__ == "__main__":
     files = glob(argv[1] + "*.csv")
     fit = "fit" in argv
     amps = []
+    rts = []
     for file in files:
         time, voltage = np.genfromtxt(file, unpack=True, skip_header=12, delimiter=",")
-        rise_time = cal_rise_time(time, voltage)
         rough_amp = max(voltage) - min(voltage)
+        rise_time = cal_rise_time(time, voltage)
+        rts.append(rise_time.time)
         plt.plot(time, voltage, alpha=0.75)
         if fit:
             p0 = [rough_amp, 0, rise_time.time, 1e-5, min(voltage)]
@@ -61,4 +63,6 @@ if __name__ == "__main__":
             amps.append(res.amp)
             print(res)
             std.default.plt_func(full_pulse, res, xrange=(min(time), max(time)))
+    print(np.average(rts))
+    print(np.var(rts))
     std.default.plt_finish("time relative to trigger / s", "voltage / V")
