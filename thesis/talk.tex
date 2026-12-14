@@ -13,8 +13,10 @@
 	\frametitle{BASIC basics}
 	\twocol{
 		\items{
-			\item Material analysis using RBS and PIXE
-			\item More RBS detectors $==$ more better
+			\item Material analysis using RBS (Rutherford backscattering spectroscopy) and PIXE (particle induced X-ray emission)
+			\item here focus on RBS $\imply$ detection of scattered incident particles
+			\item spectrum reconstruction gets easier with more detectors under different angles
+			\item for RBS, a bunch of surface barrier detectors are already in stock $\imply$ no readout systems
 		}
 	}{
 		\bfigc{IBA_setup_v4_13}{(slightly outdated) render of the BASIC setup provided by Henry Schumacher}
@@ -26,7 +28,7 @@
 	\frametitle{Red-Pitaya FPGA board}
 	\twocol{
 		\items{
-			\item version chosen is \texttt{stemlab-125-14-gen2}
+			\item version chosen is \texttt{stemlab-125-14-pro-gen2}
 			\item commercial board designed for metrology
 			\item features 2 14-bit ADCs operating at $\SI{125}{\MHz}$\footnotemark[1]
 			\item features \texttt{Xilinx Zynq 7010 SoC} FPGA
@@ -34,7 +36,7 @@
 			\item open source
 		}
 	}{
-		\bfigc{rp_sticker}{Picture of red-pitaya (sticker)}
+		\bfigc{rp_picture}{Picture of red-pitaya in testing configuration}
 	}
 
 	\footnotetext[1]{sample spacing of $\SI{8}{\nano\second}$}
@@ -84,7 +86,10 @@
 \begin{frame}
 	\frametitle{FGPA bring up}
 	\items{
-		\item 
+		\item MCA implementation as starting point \url{https://pavel-demin.github.io/red-pitaya-notes/mcpha/}
+		\item FPGA bring up complicated by inconsistent versions
+		\item some build scripts needed to be modified
+		\item with some minor modifications able to run existing project and get first measurements
 	}
 \end{frame}
 
@@ -94,7 +99,7 @@
 	\twocol{
 		\items{
 			\item Signals generated with \texttt{Tektronik AFG3102}
-			\item observed some issues on rising edge
+			\item observed some issues shortly after rising edge
 			\item DAC of the red-pitaya as alternative source \\$\imply$ not usable for calibration without calibrating the DAC first
 		}
 	}{
@@ -121,37 +126,37 @@
 	\items{
 		\item existing software not practical for usage (neither scriptable nor documented)
 		\item rewrote configuration of MCA constants and MCA readout into human readable code
-		\item 
+		\item now able to iterate on software and test iterations of FPGA design in short amounts of time
+		\item some more fine tuning needed
 	}
 \end{frame}
 
 
-
 \section{The next few weeks}
 \begin{frame}
-	more FPGA software rewriting
+	\frametitle{Next steps}
+	\items{
+		\item<1-> test signals without oscillation after edge but with movable baseline
+		\item<1-> more accurate rise and fall times \\ $\imply$ either better signal generator or using red-pitaya DAC
+		\item<2-> FPGA design reworks
+		\items{
+			\item<2-> remove unneeded components
+			\item<2-> clean up DSP chain
+			\item<2-> adjust DSP chain for specific signal shape
+		}
+		\item<3-> test in house built CSA
+		\item<4-> look at finding noise source in $\alpha$-setup in hot lab
+	}
 \end{frame}
 
 \begin{frame}
-	FPGA hardware rewriting
-\end{frame}
-
-\begin{frame}
-	better test signals
-\end{frame}
-
-\begin{frame}
-	test other CSA
-\end{frame}
-
-\begin{frame}
-	find source of alpha setup noise
-	and test with actual alpha setup
-\end{frame}
-
-\begin{frame}
+	\frametitle{Commercial refrence MCA}
 	\twocol{
-		test commercial MCA
+		\items{
+			\item \texttt{MCA-527OEM} is a commercial MCA by \textt{GBS-Elektronik}
+			\item needs only a CSA (i.e. the same as the custom solution with the red-pitaya)
+			\item requires \texttt{WinSpec}
+		}
 	}{
 		\bfigc{commercial_mca}{a picture of an mca}		
 	}
