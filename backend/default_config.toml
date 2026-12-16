@@ -1,0 +1,19 @@
+[readout_config]
+rebuild_server = true
+reload_fpga = false
+use_channel_0 = false
+use_channel_1 = true
+
+
+[mca_config]
+config_adc_divider = 4
+config_pha_delay_ch0 = 100
+config_pha_delay_ch1 = 100
+
+config_timer_preset_ch0 = 625000000
+config_timer_preset_ch1 = 625000000
+
+config_pha_min_threshold_ch0 = 20
+config_pha_min_threshold_ch1 = 20
+config_pha_max_threshold_ch0 = 4090
+config_pha_max_threshold_ch1 = 4090

@@ -7,11 +7,18 @@ all: mcpha-server
 test:
 	gcc $(DBGFLAGS) -o tmp/mcpha-server-test mcpha-server.c
 
-run:
+run: build
+	make run_only
+
+
+run_only:
+	ssh $(REMOTE) 'cd ~/testing/ && ./mcpha-server'
+
+build:
 	scp ./mcpha-server.c $(REMOTE):~/testing/
 	scp ./fpga_config_fields.h $(REMOTE):~/testing/
 	scp ./Makefile $(REMOTE):~/testing/
-	ssh $(REMOTE) 'cd ~/testing/ && make && ./mcpha-server'
+	ssh $(REMOTE) 'cd ~/testing/ && make'
 
 mcpha-server: mcpha-server.c
 	gcc $(CFLAGS) -o $@ $^ -lm -lpthread
