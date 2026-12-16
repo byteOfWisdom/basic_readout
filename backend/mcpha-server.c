@@ -61,7 +61,9 @@ void memset_zero_volatile(volatile void* ptr, size_t length) {
 }
 
 void start_run_ch1() {
-  set_rst_value(rst_sample_rate_mode); // ... 
+  unset_rst_value(rst_reset_pha_hist_ch1);
+  memset_zero_volatile(hst[1], 4 * 4096);
+  set_rst_value(rst_reset_pha_hist_ch1);
   unset_rst_value(rst_negator_enable_ch1); // == 5 1 0
   set_rst_value(rst_timer_run_stop_ch1); // == 10 1 1
   unset_rst_value(rst_reset_timer_ch1); // ... 
@@ -69,7 +71,9 @@ void start_run_ch1() {
 }
 
 void start_run_ch0() {
-  set_rst_value(rst_sample_rate_mode); 
+  unset_rst_value(rst_reset_pha_hist_ch0);
+  memset_zero_volatile(hst[0], 4 * 4096);
+  set_rst_value(rst_reset_pha_hist_ch0);
   unset_rst_value(rst_negator_enable_ch0); // == 5 1 0
   set_rst_value(rst_timer_run_stop_ch0); // == 10 1 1
   unset_rst_value(rst_reset_timer_ch0); // ... 
@@ -91,6 +95,8 @@ int main(int argc, char* argv[]) {
   }
 
   config->config_adc_divider = (uint16_t) atoll(argv[1]);
+  if (config->config_adc_divider < 4) unset_rst_value(rst_sample_rate_mode);
+  else set_rst_value(rst_sample_rate_mode); // ... 
   config->config_pha_delay_ch0 = (uint16_t) atoll(argv[2]);
   config->config_pha_delay_ch1 = (uint16_t) atoll(argv[3]);
   config->config_timer_preset_ch0 = (uint64_t) atoll(argv[4]);
@@ -107,17 +113,17 @@ int main(int argc, char* argv[]) {
 
   // start_run_ch1();
   uint64_t timer_0, timer_1, timer_2, timer_3;
-  while (1) {
-    timer_0 = status->timer_ch0;
-    timer_1 = status->timer_ch1;
-    timer_2 = status->timer_ch2;
-    timer_3 = status->timer_ch3;
-    // for (int i = 0; i < 512; ++i) {
-    //   if (hst[1][i] != 0) fprintf(stderr, "%lu, ", hst[1][i]);
-    // }
-    fprintf(stderr, "\n");
-    for (int i = 0; i < 256; ++i) fprintf(stderr, "\b");
-    fprintf(stderr, "timer is %llu, %llu, %llu, %llu", timer_0, timer_1, timer_2, timer_3);
- }
+  while (
+    (status->timer_ch0 < config->config_timer_preset_ch0) &&
+    (status->timer_ch1 < config->config_timer_preset_ch1)
+  );
+
+  unset_rst_value(rst_timer_run_stop_ch0);
+  unset_rst_value(rst_timer_run_stop_ch1);
+
+  for (size_t i = 0; i < 4096; ++i) {
+    printf("%u %u\n", hst[0][i], hst[1][i]);
+  }
+
   return 0;
 }

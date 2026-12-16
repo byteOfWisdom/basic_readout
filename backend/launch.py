@@ -2,12 +2,15 @@
 import tomllib as toml
 from sys import argv
 import subprocess as sp
+from io import StringIO
+import numpy as np
+from matplotlib import pyplot as plt
 
 
 def run_ssh(on, cmd):
     sp_cmd = ["ssh", on, cmd]
     print(sp_cmd)
-    res = sp.run(sp_cmd)
+    res = sp.run(sp_cmd, capture_output=True)
     return res
 
 
@@ -54,4 +57,8 @@ if __name__ == "__main__":
 
     numerical_arg_list = [str(config_data["mca_config"][key]) for key in config_field]
     str_args = " ".join(numerical_arg_list)
-    run_ssh(rdo_config["board_ssh"], f"cd ~/testing/ && ./mcpha-server {str_args} {int(rdo_config["use_channel_0"])} {int(rdo_config["use_channel_1"])}")
+    res = run_ssh(rdo_config["board_ssh"], f"cd ~/testing/ && ./mcpha-server {str_args} {int(rdo_config["use_channel_0"])} {int(rdo_config["use_channel_1"])}")
+    hist_0, hist_1 = np.genfromtxt(StringIO(res.stdout.decode("utf-8")), unpack=True)
+    plt.stairs(hist_0)
+    plt.stairs(hist_1)
+    plt.show()

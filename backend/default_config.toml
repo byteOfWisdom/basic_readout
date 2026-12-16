@@ -1,15 +1,15 @@
 [readout_config]
 board_ssh = "root@131.220.221.6"
-rebuild_server = true
+rebuild_server = false
 reload_fpga = false
-use_channel_0 = false
+use_channel_0 = true
 use_channel_1 = true
 
 
 [mca_config]
-config_adc_divider = 4
-config_pha_delay_ch0 = 100
-config_pha_delay_ch1 = 100
+config_adc_divider = 8
+config_pha_delay_ch0 = 64
+config_pha_delay_ch1 = 25
 
 config_timer_preset_ch0 = 625000000
 config_timer_preset_ch1 = 625000000
