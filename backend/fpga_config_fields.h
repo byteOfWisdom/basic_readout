@@ -1,24 +1,6 @@
 #include<stdlib.h>
 #include <stdint.h>
 
-typedef enum {
-  config_adc_divider,
-  config_timer_preset_ch0,
-  config_pha_delay_ch0,
-  config_pha_min_threshold_ch0,
-  config_pha_max_threshold_ch0,
-  config_timer_preset_ch1,
-  config_pha_delay_ch1,
-  config_pha_min_threshold_ch1,
-  config_pha_max_threshold_ch1,
-  config_iir_filter_gain,
-  config_iir_filter_fall_time,
-  config_iir_filter_rise_time,
-  config_iir_filter_lower_limit,
-  config_iir_filter_upper_limit
-} config_fields_t;
-
-// #pragma pack(1)
 typedef struct {
   uint32_t rst;
   uint16_t config_adc_divider;
@@ -56,20 +38,16 @@ typedef enum {
   rst_reset_generator,
 } rst_fields_t;
 
-typedef enum {
-  sts_timer_ch0,
-  sts_timer_ch1,
-  sts_timer_ch2,
-  sts_timer_ch3,
-  sts_ram_writer_status,
-  sts_generator_fifo_use,
-} status_fields_t;
 
-const size_t config_offsets[] = {32, 64, 128, 144, 160, 192, 256, 272, 288, 704, 720, 736, 752, 768};
-const size_t config_widths[] = { 16, 64, 16,  16,  16,  64,  16,  16,  16,  16,  16,  16,  16,  16};
-
-const size_t sts_offsets[] = {0,  64, 128, 192, 288, 336};
-const size_t sts_widths[] = { 64, 64, 64,  64,  32,  16};
+typedef struct {
+  uint64_t timer_ch0;
+  uint64_t timer_ch1;
+  uint64_t timer_ch2;
+  uint64_t timer_ch3;
+  uint32_t osc_addr_deprecated;
+  uint32_t ram_writer_status_deprecated;
+  uint16_t fifo_status;
+} status_t;
 
 const size_t rst_offsets[] = {0, 1, 2, 3, 4, 8, 9, 10, 12, 31};
 
