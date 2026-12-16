@@ -10,7 +10,6 @@ test:
 run: build
 	make run_only
 
-
 run_only:
 	ssh $(REMOTE) 'cd ~/testing/ && ./mcpha-server'
 

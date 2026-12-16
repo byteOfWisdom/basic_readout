@@ -1,4 +1,5 @@
 [readout_config]
+board_ssh = "root@131.220.221.6"
 rebuild_server = true
 reload_fpga = false
 use_channel_0 = false
