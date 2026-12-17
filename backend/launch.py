@@ -34,10 +34,23 @@ config_field = [
 
 
 if __name__ == "__main__":
-    config_file = argv[1] if len(argv) > 1 else "./default_config.toml"
+    config_file = "./default_config.toml"
+    replace_args = argv[1:]
+    if len(argv) > 1 and ".toml" in argv[1]:
+        config_file = argv[1]
+        replace_args = argv[2:]
+
     fp = open(config_file, "rb")
     config_data = toml.load(fp)
     fp.close()
+
+    for arg in replace_args:
+        key, value = tuple(arg.split("="))
+        if key in config_data["readout_config"]:
+            config_data["readout_config"][key] = int(value)
+        if key in config_data["mca_config"]:
+            config_data["mca_config"][key] = int(value)
+
 
     valid_cfg = True
     for field in config_field:
@@ -50,6 +63,13 @@ if __name__ == "__main__":
 
     print("starting rdo now")
     rdo_config = config_data["readout_config"]
+
+    if rdo_config["reload_fpga"]:
+        load_res = run_ssh(rdo_config["board_ssh"], "/opt/redpitaya/bin/fpgautil -b ~/mcpha.bit.bin")
+        print(load_res.stdout)
+        print(load_res.stderr)
+        
+    
     if rdo_config["rebuild_server"]:
         print("rebuilding readout program")
         run_scp(rdo_config["board_ssh"], ["Makefile", "mcpha-server.c", "fpga_config_fields.h"])
@@ -58,6 +78,7 @@ if __name__ == "__main__":
     numerical_arg_list = [str(config_data["mca_config"][key]) for key in config_field]
     str_args = " ".join(numerical_arg_list)
     res = run_ssh(rdo_config["board_ssh"], f"cd ~/testing/ && ./mcpha-server {str_args} {int(rdo_config["use_channel_0"])} {int(rdo_config["use_channel_1"])}")
+    print(res.stderr)
     hist_0, hist_1 = np.genfromtxt(StringIO(res.stdout.decode("utf-8")), unpack=True)
     plt.stairs(hist_0)
     plt.stairs(hist_1)
