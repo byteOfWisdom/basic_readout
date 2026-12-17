@@ -421,25 +421,25 @@ module hst_1 {
   hst_0/S_AXIS pha_1/vldtr_0/M_AXIS
 }
 
-# module osc_0 {
-#   source osc.tcl
-# } {
-#   slice_0/din rst_slice_2/dout
-#   slice_1/din rst_slice_2/dout
-#   slice_2/din rst_slice_2/dout
-#   slice_3/din rst_slice_2/dout
-#   slice_4/din rst_slice_2/dout
-#   slice_5/din rst_slice_2/dout
-#   slice_6/din cfg_slice_4/dout
-#   slice_7/din cfg_slice_4/dout
-#   slice_8/din cfg_slice_4/dout
-#   slice_9/din cfg_slice_4/dout
-#   sel_0/S00_AXIS bcast_1/M02_AXIS
-#   sel_0/S01_AXIS bcast_1/M03_AXIS
-#   comb_0/S00_AXIS bcast_1/M04_AXIS
-#   comb_0/S01_AXIS bcast_1/M05_AXIS
-#   writer_0/M_AXI ps_0/S_AXI_ACP
-# }
+module osc_0 {
+  source osc.tcl
+} {
+  slice_0/din rst_slice_2/dout
+  slice_1/din rst_slice_2/dout
+  slice_2/din rst_slice_2/dout
+  slice_3/din rst_slice_2/dout
+  slice_4/din rst_slice_2/dout
+  slice_5/din rst_slice_2/dout
+  slice_6/din cfg_slice_4/dout
+  slice_7/din cfg_slice_4/dout
+  slice_8/din cfg_slice_4/dout
+  slice_9/din cfg_slice_4/dout
+  sel_0/S00_AXIS bcast_1/M02_AXIS
+  sel_0/S01_AXIS bcast_1/M03_AXIS
+  comb_0/S00_AXIS bcast_1/M04_AXIS
+  comb_0/S01_AXIS bcast_1/M05_AXIS
+  writer_0/M_AXI ps_0/S_AXI_ACP
+}
 
 module pha_2 {
   source pha.tcl
@@ -529,8 +529,8 @@ cell xilinx.com:ip:xlconcat concat_1 {
   In1 pha_1/timer_0/sts_data
   In2 pha_2/timer_0/sts_data
   In3 pha_3/timer_0/sts_data
-  # In4 osc_0/scope_0/sts_data
-  # In5 osc_0/writer_0/sts_data
+  In4 osc_0/scope_0/sts_data
+  In5 osc_0/writer_0/sts_data
   In6 fifo_0/read_count
   In7 gen_0/fifo_0/write_count
   dout hub_0/sts_data
