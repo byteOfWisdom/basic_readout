@@ -14,6 +14,7 @@ all:
 
 build:
 	$(PY) mca.py --build
+	$(PY) make_csr_header.py
 
 upload:
 	ssh $(REMOTE) 'mkdir -p ~/mca_lx'

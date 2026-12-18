@@ -9,6 +9,8 @@
 #include <sys/ioctl.h>
 #include <stdbool.h>
 
+#include "csr.h"
+
 #pragma pack(1)
 typedef struct {
   uint16_t test;
@@ -26,7 +28,7 @@ int mmap_fpga(void) {
     return EXIT_FAILURE;
   }
 
-  cfg = mmap(NULL, sysconf(_SC_PAGESIZE), PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0x40000000);
+  cfg = mmap(NULL, sysconf(_SC_PAGESIZE), PROT_READ|PROT_WRITE, MAP_SHARED, fd, ADC_OUT_ADDR);
   config = (config_t*) cfg;
   close(fd);
   return 0;
