@@ -11,9 +11,10 @@ build:
 upload:
 	ssh $(REMOTE) 'mkdir -p ~/mca_lx'
 	scp $(BUILD)/gateware/redpitaya.bit.bin $(REMOTE):~/mca_lx/
-	scp $(BUILD)/software/include/generated/* $(REMOTE):~/mca_lx/
-	scp firmware/main.c $(REMOTE):~/mca_lx/
-	scp firmware/Makefile $(REMOTE):~/mca_lx/
+	ssh $(REMOTE) '/opt/redpitaya/bin/fpgautil -b ~/mca_lx/redpitaya.bit.bin'
 
 build_remote:
 	ssh $(REMOTE) 'cd ~/mca_lx && make build'
+
+clean:
+	ssh $(REMOTE) 'rm -r ~/mca_lx'
