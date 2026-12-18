@@ -12,6 +12,8 @@ from litex.soc.integration.soc import *
 from litex.soc.integration.soc import SoCRegion
 from litex.soc.integration.builder import *
 from litex.soc.interconnect.csr import *
+from litex.soc.cores.dma import *
+from litex.soc.interconnect.wishbone import *
 
 
 class AdcLedMapper(LiteXModule):
@@ -30,6 +32,17 @@ class CsrLedMapper(LiteXModule):
 
         self.sig = csr_signal
         self.comb += self.pads.eq(self.sig[:self.n])   
+
+
+class MemMod(LiteXModule):
+    def __init__(self):
+        self.bus = wishbone.Interface()
+        self.writer = WishboneDMAWriter(bus=self.bus)
+        # self.comb += self.writer.sink.connect(self.bus)
+
+
+# class AdcToMem(LitexModule):
+
 
 
 class AdcCsrMapper(LiteXModule):
@@ -122,8 +135,11 @@ class BaseSoC(SoCCore):
         # CSR interfacing --------------------------------------------------------------------------
         self.control = CSRStatus(fields=[
                                       CSRField(name="adc_a_out", size=16, offset=0),
-                                      CSRField(name="adc_b_out", size=16, offset=16)
+                                      CSRField(name="adc_b_out", size=16, offset=16),
                                   ])
+
+        self.dma = MemMod()
+
         # ADC --------------------------------------------------------------------------------------
         self.adc_out = AdcCsrMapper(self.control, platform.request("adc"))
         # Leds -------------------------------------------------------------------------------------
