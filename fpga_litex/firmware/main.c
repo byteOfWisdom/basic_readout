@@ -26,7 +26,7 @@ int mmap_fpga(void) {
     return EXIT_FAILURE;
   }
 
-  cfg = mmap(NULL, sysconf(_SC_PAGESIZE), PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0x40001000);
+  cfg = mmap(NULL, sysconf(_SC_PAGESIZE), PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0x40000000);
   config = (config_t*) cfg;
   close(fd);
   return 0;
@@ -39,10 +39,11 @@ int main(void) {
     perror("setup failed");
   }
 
-  config->test = 0x2a;
+  // config->test = 0x2a;
   while (1) {
-    config->test = ~config->test;
-    sleep(1);
+    // config->test = ~config->test;
+    printf("%u\n", config->test);
+    // sleep(1);
   }
   return 0;
 }

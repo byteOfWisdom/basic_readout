@@ -2,6 +2,8 @@ PY = python
 REMOTE = root@131.220.221.6
 BUILD = build/redpitaya
 
+.PHONY: build upload load
+
 test:
 	$(PY) mca.py
 

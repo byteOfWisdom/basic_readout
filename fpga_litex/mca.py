@@ -32,6 +32,16 @@ class CsrLedMapper(LiteXModule):
         self.comb += self.pads.eq(self.sig[:self.n])   
 
 
+class AdcCsrMapper(LiteXModule):
+    def __init__(self, csr, adc):
+        self.n = 14
+        self.csr = csr
+        self.sig = self.csr.fields
+        self.adc = adc
+        self.comb += self.sig.adc_a_out.eq(self.adc.data_a)
+        self.comb += self.sig.adc_b_out.eq(self.adc.data_b)
+
+
 # CRG ----------------------------------------------------------------------------------------------
 
 class _CRG(LiteXModule):
@@ -110,12 +120,15 @@ class BaseSoC(SoCCore):
             })
 
         # CSR interfacing --------------------------------------------------------------------------
-        self.control = CSRStorage(fields=[
-                                      CSRField("test", size=32, offset=0)
+        self.control = CSRStatus(fields=[
+                                      CSRField(name="adc_a_out", size=16, offset=0),
+                                      CSRField(name="adc_b_out", size=16, offset=16)
                                   ])
+        # ADC --------------------------------------------------------------------------------------
+        self.adc_out = AdcCsrMapper(self.control, platform.request("adc"))
         # Leds -------------------------------------------------------------------------------------
         # self.leds = AdcLedMapper(platform.request_all("user_led"), platform.request("adc"))
-        self.leds = CsrLedMapper(platform.request_all("user_led"), self.control.fields.test)
+        # self.leds = CsrLedMapper(platform.request_all("user_led"), self.control.fields.test)
         
 
 # Build --------------------------------------------------------------------------------------------
