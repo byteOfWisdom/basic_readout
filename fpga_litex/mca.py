@@ -36,13 +36,33 @@ class CsrLedMapper(LiteXModule):
 
 class MemMod(LiteXModule):
     def __init__(self):
+        self.size = (1 << 14)
         self.bus = wishbone.Interface()
-        self.writer = WishboneDMAWriter(bus=self.bus)
-        # self.comb += self.writer.sink.connect(self.bus)
+        # self.mem = wishbone.SRAM(self.size, bus=self.bus, write_only=True)
+        self.mem = WishboneDMAWriter(self.bus)
+        # self.sync += self.bus.write(self.counter, 43)
 
 
-# class AdcToMem(LitexModule):
+class AdcStreamer(LiteXModule):
+    def __init__(self, adc):
+        self.bus = wishbone.Interface()
+        self.adc = adc
+        self.source = stream.Endpoint([("data", 32)])
+        self.comb += [self.source.data.eq(self.adc.data_a)]
 
+
+class CircBuffer(LiteXModule):
+    def __init__(self):
+        self.sink = stream.Endpoint([("data", 32)])
+        self.addr = Signal(32)
+        self.source = stream.Endpoint([("address", adr_width), ("data", 32)])
+        self.comb += [
+            source.data.eq(sink.data),
+            source.address.eq(addr),
+            source.valid.eq(sink.valid),
+            sink.ready.eq(source.ready),
+        ]
+        self.sync += [If(self.sink.valid & self.sink.ready, self.addr.eq(self.addr + 1))]
 
 
 class AdcCsrMapper(LiteXModule):
@@ -114,6 +134,13 @@ class BaseSoC(SoCCore):
                 size   = 256 * MEGABYTE // 8,
                 linker = True)
             )
+
+
+            # NOTE: io0 seems to be declared by default
+            # self.bus.add_region("io0", SoCRegion(
+            #         origin = self.cpu.mem_map["csr"] + 0x10000,
+            #         size = (1 << 14) * 8,
+            # ))
             self.constants["CONFIG_CLOCK_FREQUENCY"] = 666666687
             self.bus.add_region("flash", SoCRegion(origin=0xFC00_0000, size=0x4_0000, mode="rwx"))
 
@@ -138,10 +165,30 @@ class BaseSoC(SoCCore):
                                       CSRField(name="adc_b_out", size=16, offset=16),
                                   ])
 
-        self.dma = MemMod()
+        # self.dma = MemMod()
+        io_start_addr = self.bus.io_regions["io0"].origin + 0x10000
+        dma_size = (1 << 14)
+
+        bus = wishbone.Interface()
+        self.wdma = WishboneDMAWriter(bus)
+        self.bus.add_master("w2dma", master=bus)
+        # dma_region = SoCRegion(origin=io_start_addr, size=dma_size, cached=False)
+        # self.bus.add_slave("dma_test", self.dma.bus, dma_region)
+
+        # print(self.bus)
+        self.dbg_spam = AdcStreamer(platform.request("adc"))
+
+        self.comb += [
+            self.dbg_spam.source.connect(self.wdma.sink)
+        ]
+
+        
+        # self.bus.add_slave("dbg_spam", self.dbg_spam.bus)
+
+
 
         # ADC --------------------------------------------------------------------------------------
-        self.adc_out = AdcCsrMapper(self.control, platform.request("adc"))
+        # self.adc_out = AdcCsrMapper(self.control, platform.request("adc"))
         # Leds -------------------------------------------------------------------------------------
         # self.leds = AdcLedMapper(platform.request_all("user_led"), platform.request("adc"))
         # self.leds = CsrLedMapper(platform.request_all("user_led"), self.control.fields.test)
