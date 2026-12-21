@@ -55,12 +55,12 @@ class CircBuffer(LiteXModule):
     def __init__(self):
         self.sink = stream.Endpoint([("data", 32)])
         self.addr = Signal(32)
-        self.source = stream.Endpoint([("address", adr_width), ("data", 32)])
+        self.source = stream.Endpoint([("address", 32), ("data", 32)])
         self.comb += [
-            source.data.eq(sink.data),
-            source.address.eq(addr),
-            source.valid.eq(sink.valid),
-            sink.ready.eq(source.ready),
+            self.source.data.eq(self.sink.data),
+            self.source.address.eq(self.addr),
+            self.source.valid.eq(self.sink.valid),
+            self.sink.ready.eq(self.source.ready),
         ]
         self.sync += [If(self.sink.valid & self.sink.ready, self.addr.eq(self.addr + 1))]
 
@@ -177,9 +177,12 @@ class BaseSoC(SoCCore):
 
         # print(self.bus)
         self.dbg_spam = AdcStreamer(platform.request("adc"))
+        self.cb = CircBuffer()
 
         self.comb += [
-            self.dbg_spam.source.connect(self.wdma.sink)
+            # self.dbg_spam.source.connect(self.wdma.sink)
+            self.dbg_spam.source.connect(self.cb.sink),
+            self.cb.source.connect(self.wdma.sink)
         ]
 
         
