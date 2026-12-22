@@ -13,34 +13,12 @@ from litex.soc.integration.soc import SoCRegion
 from litex.soc.integration.builder import *
 from litex.soc.interconnect.csr import *
 from litex.soc.cores.dma import *
+from litex.soc.cores.led import LedChaser
 from litex.soc.interconnect.wishbone import *
 
-
-class AdcLedMapper(LiteXModule):
-    def __init__(self, pads, adc):
-        self.pads = pads
-        self.n = len(pads)
-
-        self.adc = adc
-        self.comb += self.pads.eq(self.adc.data_a[-self.n:])   
-
-
-class CsrLedMapper(LiteXModule):
-    def __init__(self, pads, csr_signal):
-        self.pads = pads
-        self.n = len(pads)
-
-        self.sig = csr_signal
-        self.comb += self.pads.eq(self.sig[:self.n])   
-
-
-class MemMod(LiteXModule):
-    def __init__(self):
-        self.size = (1 << 14)
-        self.bus = wishbone.Interface()
-        # self.mem = wishbone.SRAM(self.size, bus=self.bus, write_only=True)
-        self.mem = WishboneDMAWriter(self.bus)
-        # self.sync += self.bus.write(self.counter, 43)
+# from litedram.modules      import GENSDRPHY
+# from litedram.phy          import s7ddrphy
+# from litedram.frontend.dma import LiteDRAMDMAWriter
 
 
 class AdcStreamer(LiteXModule):
@@ -48,21 +26,31 @@ class AdcStreamer(LiteXModule):
         self.bus = wishbone.Interface()
         self.adc = adc
         self.source = stream.Endpoint([("data", 32)])
-        self.comb += [self.source.data.eq(self.adc.data_a)]
+        # self.comb += [self.source.data.eq(self.adc.data_a)]
+        self.comb += [
+            self.source.data.eq(1),
+            self.source.valid.eq(1),
+            self.source.ready.eq(1)
+        ]
 
 
 class CircBuffer(LiteXModule):
-    def __init__(self):
+    def __init__(self, base_addr):
         self.sink = stream.Endpoint([("data", 32)])
+        self.base_addr = base_addr
+        self.len = 1024
         self.addr = Signal(32)
         self.source = stream.Endpoint([("address", 32), ("data", 32)])
         self.comb += [
             self.source.data.eq(self.sink.data),
-            self.source.address.eq(self.addr),
+            self.source.address.eq(self.addr + self.base_addr),
             self.source.valid.eq(self.sink.valid),
             self.sink.ready.eq(self.source.ready),
         ]
-        self.sync += [If(self.sink.valid & self.sink.ready, self.addr.eq(self.addr + 1))]
+        self.sync += [
+            If(self.sink.valid & self.sink.ready, self.addr.eq(self.addr + 1)),
+            If(self.addr >= self.len, self.addr.eq(0))
+        ]
 
 
 class AdcCsrMapper(LiteXModule):
@@ -74,6 +62,17 @@ class AdcCsrMapper(LiteXModule):
         self.comb += self.sig.adc_a_out.eq(self.adc.data_a)
         self.comb += self.sig.adc_b_out.eq(self.adc.data_b)
 
+
+class DmaHandler(LiteXModule):
+    def __init__(self):
+        self.bus = wishbone.Interface(data_width=32, adr_width=32)
+        # self.comb += [
+        #     self.bus.dat_r.eq(42)
+        # ]
+        self.sram = wishbone.SRAM(0x1000, bus=self.bus)
+        self.port = self.sram.mem.get_port(write_capable=True)
+        # here use port parts to fill mem
+        # maybe with stream interface
 
 # CRG ----------------------------------------------------------------------------------------------
 
@@ -135,7 +134,6 @@ class BaseSoC(SoCCore):
                 linker = True)
             )
 
-
             # NOTE: io0 seems to be declared by default
             # self.bus.add_region("io0", SoCRegion(
             #         origin = self.cpu.mem_map["csr"] + 0x10000,
@@ -160,42 +158,26 @@ class BaseSoC(SoCCore):
             })
 
         # CSR interfacing --------------------------------------------------------------------------
-        self.control = CSRStatus(fields=[
-                                      CSRField(name="adc_a_out", size=16, offset=0),
-                                      CSRField(name="adc_b_out", size=16, offset=16),
+        self.submodules.control = CSRStatus(fields=[
+                                      CSRField(name="writer_enable", size=1, offset=0),
                                   ])
 
-        # self.dma = MemMod()
         io_start_addr = self.bus.io_regions["io0"].origin + 0x10000
-        dma_size = (1 << 14)
 
-        bus = wishbone.Interface()
-        self.wdma = WishboneDMAWriter(bus)
-        self.bus.add_master("w2dma", master=bus)
-        # dma_region = SoCRegion(origin=io_start_addr, size=dma_size, cached=False)
-        # self.bus.add_slave("dma_test", self.dma.bus, dma_region)
+        print(f"mem mapped io starts at: {hex(io_start_addr)}")
 
-        # print(self.bus)
-        self.dbg_spam = AdcStreamer(platform.request("adc"))
-        self.cb = CircBuffer()
+        self.submodules.dbg_spam = AdcStreamer(platform.request("adc"))
+        self.submodules.cb = CircBuffer(io_start_addr)
 
-        self.comb += [
-            # self.dbg_spam.source.connect(self.wdma.sink)
-            self.dbg_spam.source.connect(self.cb.sink),
-            self.cb.source.connect(self.wdma.sink)
-        ]
+        self.submodules.dma = DmaHandler()
+        self.bus.add_slave("dma_s", self.dma.bus, SoCRegion(origin=io_start_addr, size=0x1000, cached=False))
+        # self.comb += [
+        #     self.dbg_spam.source.connect(self.cb.sink),
+        #     self.cb.source.connect(self.dma.sink)
+        # ]
 
-        
-        # self.bus.add_slave("dbg_spam", self.dbg_spam.bus)
+        self.submodules.status_leds = LedChaser(platform.request_all("user_led"), sys_clk_freq=sys_clk_freq)
 
-
-
-        # ADC --------------------------------------------------------------------------------------
-        # self.adc_out = AdcCsrMapper(self.control, platform.request("adc"))
-        # Leds -------------------------------------------------------------------------------------
-        # self.leds = AdcLedMapper(platform.request_all("user_led"), platform.request("adc"))
-        # self.leds = CsrLedMapper(platform.request_all("user_led"), self.control.fields.test)
-        
 
 # Build --------------------------------------------------------------------------------------------
 

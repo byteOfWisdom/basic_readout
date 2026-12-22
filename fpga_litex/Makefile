@@ -10,11 +10,12 @@ test:
 all:
 	make upload
 	make load
-	make build_remote
+	make build-remote
 
 build:
 	$(PY) mca.py --build
 	$(PY) make_csr_header.py
+	cp build/redpitaya/software/include/generated/mem.h firmware/
 
 upload:
 	ssh $(REMOTE) 'mkdir -p ~/mca_lx'
@@ -26,8 +27,12 @@ load:
 	ssh $(REMOTE) '/opt/redpitaya/bin/fpgautil -b ~/mca_lx/redpitaya.bit.bin'
 
 
-build_remote:
+build-remote:
 	ssh $(REMOTE) 'cd ~/mca_lx && make build'
+
+
+run-remote:
+	ssh $(REMOTE) 'cd ~/mca_lx && ./build'
 
 clean:
 	ssh $(REMOTE) 'rm -r ~/mca_lx'
